@@ -138,3 +138,8 @@ float lightAt(float2 p) {
 If you enjoy this project, please give it a star!
 Check out all the stargazers
 here: [Stargazers on GitHub](https://github.com/NicosNicolaou16/Lumen/stargazers)
+
+## 🙏 Support & Contributions
+
+This project is actively maintained. Feedback, bug reports, and feature requests are welcome!
+Please feel free to **open an issue** or submit a **pull request**.
