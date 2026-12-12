@@ -124,7 +124,7 @@ float lightAt(float2 p) {
 ## 🔧 Versioning
 
 - **Compose BOM:** **2026.11.01** (Compose 1.13)
-- **Compile SDK:** **37.1**
+- **Compile SDK:** **37.2**
 - **Target SDK:** **37**
 - **Minimum SDK:** **33** (required by gradient / shader blur and `RuntimeShader`)
 - **Kotlin Version:** **2.3.0**
