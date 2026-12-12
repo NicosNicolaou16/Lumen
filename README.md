@@ -111,3 +111,13 @@ float lightAt(float2 p) {
   quantized, so Compose can reuse cached shadows instead of creating new ones every frame.
 * **Emulators:** full-screen progressive blur combined with shaders is GPU-heavy. For the smoothest
   results, test on a **physical Android 13+ device**, or use **Spotlight** mode on the emulator.
+
+## 🔧 Versioning
+
+- **Compose BOM:** **2026.11.01** (Compose 1.13)
+- **Compile SDK:** **37.1**
+- **Target SDK:** **37**
+- **Minimum SDK:** **33** (required by gradient / shader blur and `RuntimeShader`)
+- **Kotlin Version:** **2.3.0**
+- **AGP Version:** **9.5.0**
+- **Gradle Version:** **9.6.0*
