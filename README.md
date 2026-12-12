@@ -89,3 +89,14 @@ LightState (position, time, hue, intensity, reach, maxBlur, ambient, mode)
 ├── LumenScreen.kt       # Scene, lit cards, light overlay, orb, HUD
 └── LightRigDialog.kt    # Frosted settings dialog (window blur)
 ```
+
+### Shared Light Model
+
+All AGSL shaders share one falloff function, so the lighting and the blur always agree:
+
+```glsl
+float lightAt(float2 p) {
+    float d = distance(p, lightPos) / reach;
+    return intensity / (1.0 + 3.0 * d * d);
+}
+```
