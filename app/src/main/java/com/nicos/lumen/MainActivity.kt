@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             LumenTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
+                    LumenApp()
                 }
             }
         }
