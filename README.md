@@ -48,6 +48,16 @@ Built to showcase the new graphics APIs from the
 * **Zero-Recomposition Animation:** Light position and time are read only in **draw / layout
   phase lambdas**, so moving the light never triggers recomposition.
 
+## 📸 Screenshots & Demos
+
+<p align="left">
+  <img src="examples/screenshot_spotlight.png" alt="Spotlight Focus Mode" height="500" width="200">
+  <img src="examples/screenshot_caustic.png" alt="Caustic Focus Mode" height="500" width="200">
+  <img src="examples/screenshot_light_rig.png" alt="Frosted Light Rig Dialog" height="500" width="200">
+  <img src="examples/example_gif1.gif" alt="Dragging the Light" height="500" width="200">
+  <img src="examples/example_gif2.gif" alt="Changing Hue and Reach" height="500" width="200">
+</p>
+
 ## 🛠️ Tech Stack & Libraries
 
 This project is built with **[Kotlin](https://kotlinlang.org/docs/getting-started.html)** and
