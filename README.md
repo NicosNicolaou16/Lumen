@@ -100,3 +100,14 @@ float lightAt(float2 p) {
     return intensity / (1.0 + 3.0 * d * d);
 }
 ```
+
+## ⚡ Performance Notes
+
+* **No recomposition while animating:** the light position and time are read inside `blur { }`,
+  `drawBehind`, `drawWithContent`, shadow blocks and `offset { }` lambdas only.
+* **Reused shaders:** every `RuntimeShader` is created once with `remember` and only its uniforms
+  change per frame.
+* **Bounded shadow cache:** shadow radius and spread stay constant, and offset and alpha are
+  quantized, so Compose can reuse cached shadows instead of creating new ones every frame.
+* **Emulators:** full-screen progressive blur combined with shaders is GPU-heavy. For the smoothest
+  results, test on a **physical Android 13+ device**, or use **Spotlight** mode on the emulator.
