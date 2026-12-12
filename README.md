@@ -55,7 +55,6 @@ Built to showcase the new graphics APIs from the
   <img src="examples/Screenshot_20261213_012102.png" height="500" width="200">
   <img src="examples/Screenshot_20261213_012113.png" height="500" width="200">
   <img src="examples/example_gif1.gif" alt="Dragging the Light" height="500" width="200">
-  <img src="examples/example_gif2.gif" alt="Changing Hue and Reach" height="500" width="200">
 </p>
 
 ## 🛠️ Tech Stack & Libraries
