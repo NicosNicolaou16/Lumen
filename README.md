@@ -57,6 +57,10 @@ Built to showcase the new graphics APIs from the
   <img src="examples/example_gif1.gif" height="500" width="200">
 </p>
 
+<p align="left">
+  <img src="examples/example_gif1.gif" height="500" width="200">
+</p>
+
 ## 🛠️ Tech Stack & Libraries
 
 This project is built with **[Kotlin](https://kotlinlang.org/docs/getting-started.html)** and
