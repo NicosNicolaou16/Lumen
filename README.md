@@ -121,3 +121,14 @@ float lightAt(float2 p) {
 - **Kotlin Version:** **2.3.0**
 - **AGP Version:** **9.5.0**
 - **Gradle Version:** **9.6.0*
+
+## 📚 APIs & References
+
+### Official Documentation
+
+- [What's new in the Jetpack Compose November '26 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release)
+- [Blurring in Compose](https://developer.android.com/develop/ui/compose/graphics/blur/overview)
+- [Common blur use cases](https://developer.android.com/develop/ui/compose/graphics/blur/examples)
+- [Add shadows in Compose](https://developer.android.com/develop/ui/compose/graphics/draw/shadows)
+- [AGSL: Android Graphics Shading Language](https://developer.android.com/develop/ui/views/graphics/agsl)
+- [`androidx.compose.ui.graphics.blur` API reference](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/blur/package-summary)
