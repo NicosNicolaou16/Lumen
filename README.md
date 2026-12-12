@@ -66,3 +66,16 @@ utilizes the latest Compose graphics APIs:
 Lumen is a single-screen showcase, so it keeps the structure intentionally small. A single
 `@Stable` **`LightState`** is the source of truth for the light, and every visual layer reads from
 it.
+
+### Rendering Pipeline
+
+```
+LightState (position, time, hue, intensity, reach, maxBlur, ambient, mode)
+     │
+     ├──▶ 1. LitScene      – cards + background, blurred by Modifier.blur { BlurRadiusSpec }
+     │                       (radialGradient OR shader mask from the shared light falloff)
+     ├──▶ 2. LightOverlay  – AGSL darkness + additive bloom / god-rays
+     ├──▶ 3. LightOrb      – the bulb, with a coloured dropShadow glow
+     └──▶ 4. Hud           – crisp, never-blurred controls
+                              └──▶ LightRigDialog (window blur + shader border)
+```
