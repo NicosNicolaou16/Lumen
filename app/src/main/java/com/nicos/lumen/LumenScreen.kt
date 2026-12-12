@@ -1,8 +1,6 @@
 package com.nicos.lumen
 
 import android.graphics.RuntimeShader
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -72,7 +70,6 @@ import androidx.compose.ui.graphics.drawscope.translate
 
 private val Ink = Color(0xFF05070D)
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun LumenApp() {
     val light = remember { LightState() }
@@ -150,7 +147,6 @@ fun LumenApp() {
 /*  Scene + light-driven progressive blur                                    */
 /* ------------------------------------------------------------------------- */
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 private fun LitScene(light: LightState) {
     val maskShader = remember { RuntimeShader(BLUR_MASK_SHADER) }
@@ -243,7 +239,7 @@ private fun Starfield() {
             0.9f to 0.55f,
             0.05f to 0.5f
         )
-        seeds.forEachIndexed { i, (fx, fy) ->
+        seeds.forEachIndexed { i, [fx, fy] ->
             drawCircle(
                 Brush.radialGradient(
                     listOf(Tiles[i % Tiles.size].a.copy(alpha = 0.55f), Color.Transparent),
@@ -279,7 +275,6 @@ private class Placement {
 
 private fun q(v: Float, step: Float) = (v / step).roundToInt() * step
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 private fun LitCard(tile: Tile, light: LightState) {
     val shape: Shape = RoundedCornerShape(26.dp)
@@ -413,7 +408,6 @@ private fun geometry(light: LightState, pl: Placement, density: Float): LightGeo
 /*  Light overlay + bulb                                                     */
 /* ------------------------------------------------------------------------- */
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 private fun LightOverlay(light: LightState) {
     val dark = remember { RuntimeShader(DARKNESS_SHADER) }
