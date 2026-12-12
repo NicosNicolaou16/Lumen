@@ -1,6 +1,8 @@
 package com.nicos.lumen
 
 import android.graphics.RuntimeShader
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.isCrossWindowBlurEnabled
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -41,6 +44,7 @@ import androidx.compose.ui.window.DialogProperties
  *  - Modifier.border with a ShaderBrush(RuntimeShader) edge (Compose 1.13 border improvement)
  *  - Falls back to an opaque panel when the device has cross-window blur disabled
  */
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun LightRigDialog(light: LightState, onDismiss: () -> Unit) {
     val shape = RoundedCornerShape(32.dp)
