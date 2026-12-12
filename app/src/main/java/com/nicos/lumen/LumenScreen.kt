@@ -1,6 +1,8 @@
 package com.nicos.lumen
 
 import android.graphics.RuntimeShader
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -69,6 +71,7 @@ import kotlin.math.sqrt
 
 private val Ink = Color(0xFF05070D)
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun LumenApp() {
     val light = remember { LightState() }
@@ -146,6 +149,7 @@ fun LumenApp() {
 /*  Scene + light-driven progressive blur                                    */
 /* ------------------------------------------------------------------------- */
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 private fun LitScene(light: LightState) {
     val maskShader = remember { RuntimeShader(BLUR_MASK_SHADER) }
@@ -258,6 +262,7 @@ val Tiles = listOf(
 
 private class Placement { var origin = Offset.Zero; var size = IntSize.Zero }
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 private fun LitCard(tile: Tile, light: LightState) {
     val shape: Shape = RoundedCornerShape(26.dp)
@@ -378,6 +383,7 @@ private fun geometry(light: LightState, pl: Placement, density: Float): LightGeo
 /*  Light overlay + bulb                                                     */
 /* ------------------------------------------------------------------------- */
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 private fun LightOverlay(light: LightState) {
     val dark = remember { RuntimeShader(DARKNESS_SHADER) }
