@@ -54,7 +54,7 @@ Built to showcase the new graphics APIs from the
   <img src="examples/Screenshot_20261213_012033.png" height="500" width="200">
   <img src="examples/Screenshot_20261213_012102.png" height="500" width="200">
   <img src="examples/Screenshot_20261213_012113.png" height="500" width="200">
-  <img src="examples/example_gif1.gif" height="700" width="200">
+  <img src="examples/example_gif1.gif" height="500" width="200">
 </p>
 
 ## 🛠️ Tech Stack & Libraries
