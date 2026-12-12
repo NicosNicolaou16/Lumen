@@ -68,6 +68,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
+import androidx.compose.ui.graphics.drawscope.translate
 
 private val Ink = Color(0xFF05070D)
 
@@ -224,13 +225,24 @@ private fun Starfield() {
         while (y < size.height) {
             var x = if (row % 2 == 0) step / 2 else step
             while (x < size.width) {
-                drawCircle(Color.White.copy(alpha = 0.10f), radius = 1.2.dp.toPx(), center = Offset(x, y))
+                drawCircle(
+                    Color.White.copy(alpha = 0.10f),
+                    radius = 1.2.dp.toPx(),
+                    center = Offset(x, y)
+                )
                 x += step
             }
             y += step
             row++
         }
-        val seeds = listOf(0.13f to 0.18f, 0.82f to 0.12f, 0.67f to 0.88f, 0.22f to 0.79f, 0.9f to 0.55f, 0.05f to 0.5f)
+        val seeds = listOf(
+            0.13f to 0.18f,
+            0.82f to 0.12f,
+            0.67f to 0.88f,
+            0.22f to 0.79f,
+            0.9f to 0.55f,
+            0.05f to 0.5f
+        )
         seeds.forEachIndexed { i, (fx, fy) ->
             drawCircle(
                 Brush.radialGradient(
@@ -260,7 +272,12 @@ val Tiles = listOf(
     Tile("Frost", "specular", Color(0xFFB8E1FF), Color(0xFF34466E)),
 )
 
-private class Placement { var origin = Offset.Zero; var size = IntSize.Zero }
+private class Placement {
+    var origin = Offset.Zero;
+    var size = IntSize.Zero
+}
+
+private fun q(v: Float, step: Float) = (v / step).roundToInt() * step
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
@@ -269,7 +286,19 @@ private fun LitCard(tile: Tile, light: LightState) {
     val placement = remember { Placement() }
     val rim = remember { RuntimeShader(RIM_SHADER) }
     val rimBrush = remember { ShaderBrush(rim) }
-    val d = LocalDensity.current.density
+    val density = LocalDensity.current
+    val d = density.density
+
+    // Read in composition: these only change when the sliders move, not every frame
+    val lightColor = light.color
+    val sheenRadius = with(density) { (light.reach * 0.55f).toPx() }.coerceAtLeast(1f)
+    val sheenBrush = remember(lightColor, sheenRadius) {
+        Brush.radialGradient(
+            listOf(lightColor, Color.Transparent),
+            center = Offset.Zero,
+            radius = sheenRadius,
+        )
+    }
 
     Box(
         Modifier
@@ -279,23 +308,24 @@ private fun LitCard(tile: Tile, light: LightState) {
                 placement.origin = it.positionInRoot()
                 placement.size = it.size
             }
-            // Cast shadow — falls AWAY from the light, longer and softer with distance
+            // Cast shadow: radius/spread are CONSTANT, only offset + alpha move (quantized)
             .dropShadow(shape) {
                 val g = geometry(light, placement, d)
-                radius = 14f * d + g.dist * 0.05f
+                val len = min(g.dist * 0.08f, 46f * d)
+                radius = 22f * d
                 spread = 2f * d
-                offset = g.dir * min(g.dist * 0.08f, 46f * d)
+                offset = Offset(q(g.dir.x * len, 2f), q(g.dir.y * len, 2f))
                 color = Color.Black
-                alpha = 0.75f * (0.35f + 0.65f * g.fall)
+                alpha = q(0.75f * (0.35f + 0.65f * g.fall), 0.05f)
             }
-            // Bounce light — the light's colour spilling onto the "floor" toward the bulb
+            // Bounce light
             .dropShadow(shape) {
                 val g = geometry(light, placement, d)
                 radius = 34f * d
                 spread = 4f * d
-                offset = -g.dir * 10f * d
-                color = light.color
-                alpha = 0.85f * g.fall * g.fall
+                offset = Offset(q(-g.dir.x * 10f * d, 2f), q(-g.dir.y * 10f * d, 2f))
+                color = lightColor
+                alpha = q(0.85f * g.fall * g.fall, 0.05f)
             }
             .clip(shape)
             .drawWithContent {
@@ -303,22 +333,24 @@ private fun LitCard(tile: Tile, light: LightState) {
                 if (light.position == Offset.Unspecified) return@drawWithContent
                 val g = geometry(light, placement, d)
                 val local = light.position - placement.origin
-                // Glossy sheen where the bulb reflects on the surface
-                drawRect(
-                    Brush.radialGradient(
-                        listOf(light.color.copy(alpha = 0.55f * g.fall), Color.Transparent),
-                        center = local,
-                        radius = (light.reach.toPx() * 0.55f).coerceAtLeast(1f),
-                    ),
-                    blendMode = BlendMode.Screen,
-                )
-                // Rim light — AGSL picks the edge that faces the bulb
+
+                // Sheen: reuse one brush, just move it
+                translate(local.x, local.y) {
+                    drawCircle(
+                        sheenBrush,
+                        radius = sheenRadius,
+                        center = Offset.Zero,
+                        alpha = 0.55f * g.fall,
+                        blendMode = BlendMode.Screen,
+                    )
+                }
+
+                // Rim light (shader reused, only uniforms change)
                 rim.setFloatUniform("size", size.width, size.height)
                 rim.setFloatUniform("lightLocal", local.x, local.y)
                 rim.setFloatUniform("reach", light.reach.toPx())
                 rim.setFloatUniform("strength", light.intensity)
-                val c = light.color
-                rim.setFloatUniform("color", c.red, c.green, c.blue)
+                rim.setFloatUniform("color", lightColor.red, lightColor.green, lightColor.blue)
                 drawOutline(
                     shape.createOutline(size, layoutDirection, this),
                     brush = rimBrush,
@@ -327,20 +359,18 @@ private fun LitCard(tile: Tile, light: LightState) {
                 )
             }
             .background(Brush.linearGradient(listOf(tile.a, tile.b)))
-            // Inner highlight on the edge facing the light
             .innerShadow(shape) {
                 val g = geometry(light, placement, d)
                 radius = 16f * d
                 spread = 1f * d
-                offset = g.dir * 6f * d
+                offset = Offset(q(g.dir.x * 6f * d, 2f), q(g.dir.y * 6f * d, 2f))
                 color = Color.White
-                alpha = 0.55f * g.fall
+                alpha = q(0.55f * g.fall, 0.05f)
             }
             .innerShadow(shape) {
-                // and a deep occlusion on the far edge
                 val g = geometry(light, placement, d)
                 radius = 26f * d
-                offset = -g.dir * 10f * d
+                offset = Offset(q(-g.dir.x * 10f * d, 2f), q(-g.dir.y * 10f * d, 2f))
                 color = Color.Black
                 alpha = 0.55f
             }
@@ -351,7 +381,7 @@ private fun LitCard(tile: Tile, light: LightState) {
                 tile.title,
                 color = Color.White,
                 fontSize = 22.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.SemiBold
             )
             Text(
                 tile.subtitle.uppercase(),
@@ -424,7 +454,10 @@ private fun LightOrb(light: LightState) {
             .offset {
                 val p = light.position
                 if (p == Offset.Unspecified) IntOffset(-1000, -1000)
-                else IntOffset((p.x - size.toPx() / 2).roundToInt(), (p.y - size.toPx() / 2).roundToInt())
+                else IntOffset(
+                    (p.x - size.toPx() / 2).roundToInt(),
+                    (p.y - size.toPx() / 2).roundToInt()
+                )
             }
             .size(size)
             .dropShadow(CircleShape) {
@@ -476,10 +509,13 @@ private fun Hud(light: LightState, onOpenRig: () -> Unit) {
             GlassPill(
                 text = light.mode.label,
                 onClick = {
-                    light.mode = FocusMode.entries[(light.mode.ordinal + 1) % FocusMode.entries.size]
+                    light.mode =
+                        FocusMode.entries[(light.mode.ordinal + 1) % FocusMode.entries.size]
                 },
             )
-            GlassPill(text = if (light.autoOrbit) "Orbit ●" else "Orbit ○", onClick = { light.autoOrbit = !light.autoOrbit })
+            GlassPill(
+                text = if (light.autoOrbit) "Orbit ●" else "Orbit ○",
+                onClick = { light.autoOrbit = !light.autoOrbit })
             GlassPill(text = "Light rig", onClick = onOpenRig, accent = true)
         }
     }
