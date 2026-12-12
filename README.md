@@ -132,3 +132,9 @@ float lightAt(float2 p) {
 - [Add shadows in Compose](https://developer.android.com/develop/ui/compose/graphics/draw/shadows)
 - [AGSL: Android Graphics Shading Language](https://developer.android.com/develop/ui/views/graphics/agsl)
 - [`androidx.compose.ui.graphics.blur` API reference](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/blur/package-summary)
+
+## ⭐ Stargazers
+
+If you enjoy this project, please give it a star!
+Check out all the stargazers
+here: [Stargazers on GitHub](https://github.com/NicosNicolaou16/Lumen/stargazers)
