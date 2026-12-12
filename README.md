@@ -60,3 +60,9 @@ utilizes the latest Compose graphics APIs:
 - **Shadows:** [`Modifier.dropShadow` / `Modifier.innerShadow`](https://developer.android.com/develop/ui/compose/graphics/draw/shadows)
 - **Layout:** [`FlowRow`](https://developer.android.com/develop/ui/compose/layouts/flow)
 - **State & Animation:** Compose snapshot state, `withFrameNanos` frame clock, draw-phase state reads
+
+## 🏗️ Architecture
+
+Lumen is a single-screen showcase, so it keeps the structure intentionally small. A single
+`@Stable` **`LightState`** is the source of truth for the light, and every visual layer reads from
+it.
