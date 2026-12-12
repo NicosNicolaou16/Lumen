@@ -47,3 +47,16 @@ Built to showcase the new graphics APIs from the
 * **Gestures:** Drag to move the light, tap to drop it, double-tap to toggle the idle orbit.
 * **Zero-Recomposition Animation:** Light position and time are read only in **draw / layout
   phase lambdas**, so moving the light never triggers recomposition.
+
+## 🛠️ Tech Stack & Libraries
+
+This project is built with **[Kotlin](https://kotlinlang.org/docs/getting-started.html)** and
+utilizes the latest Compose graphics APIs:
+
+- **UI:** [Jetpack Compose](https://developer.android.com/develop/ui/compose), [Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3)
+- **Blur (Compose 1.13):** [Progressive blur – `BlurRadiusSpec`](https://developer.android.com/develop/ui/compose/graphics/blur/overview) (`radialGradient`, `shader`, `uniform`), [Common blur use cases](https://developer.android.com/develop/ui/compose/graphics/blur/examples)
+- **Window Blur (Compose 1.13):** [`DialogProperties`](https://developer.android.com/reference/kotlin/androidx/compose/ui/window/DialogProperties) (`blurBehindRadius`, `backgroundBlurRadius`, `scrimAlpha`, `windowShape`), `LocalWindowInfo.isCrossWindowBlurEnabled`
+- **Shaders:** [AGSL `RuntimeShader`](https://developer.android.com/develop/ui/views/graphics/agsl), `ShaderBrush`, `Modifier.border` with runtime shaders
+- **Shadows:** [`Modifier.dropShadow` / `Modifier.innerShadow`](https://developer.android.com/develop/ui/compose/graphics/draw/shadows)
+- **Layout:** [`FlowRow`](https://developer.android.com/develop/ui/compose/layouts/flow)
+- **State & Animation:** Compose snapshot state, `withFrameNanos` frame clock, draw-phase state reads
