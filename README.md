@@ -133,6 +133,31 @@ float lightAt(float2 p) {
 - [AGSL: Android Graphics Shading Language](https://developer.android.com/develop/ui/views/graphics/agsl)
 - [`androidx.compose.ui.graphics.blur` API reference](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/blur/package-summary)
 
+## 🤖 Built with Claude
+
+[![Built with Claude](https://img.shields.io/badge/Built_with-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai)
+
+Lumen was created in collaboration with **[Claude](https://claude.ai)**, Anthropic's AI assistant.
+
+**Claude helped with:**
+
+* **Research:** reading the Compose November '26 release notes and API references to find the new
+  blur and window-blur APIs and their exact signatures.
+* **Concept:** the idea of merging both APIs by having **one light model drive both the lighting and
+  the focus**.
+* **Code:** the initial project setup, the Compose UI, and all of the AGSL shaders (blur mask,
+  darkness, bloom, rim light, iridescent border).
+* **Debugging:** reading Logcat output to track down a native-memory crash, then fixing it with
+  constant shadow radii, quantized shadow values and reused brushes.
+* **Docs:** this README.
+
+**What I did:** testing on emulators and devices, running the code, reporting issues, design
+decisions and the final review.
+
+> [!NOTE]
+> AI-generated code was reviewed and tested before being committed. If you spot something off,
+> please open an issue.
+
 ## ⭐ Stargazers
 
 If you enjoy this project, please give it a star!
