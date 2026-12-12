@@ -79,3 +79,13 @@ LightState (position, time, hue, intensity, reach, maxBlur, ambient, mode)
      └──▶ 4. Hud           – crisp, never-blurred controls
                               └──▶ LightRigDialog (window blur + shader border)
 ```
+
+### Project Structure
+
+```
+├── MainActivity.kt      # Edge-to-edge entry point
+├── LightState.kt        # @Stable light state + FocusMode
+├── Shaders.kt           # AGSL sources: blur mask, darkness, glow, rim, iridescent
+├── LumenScreen.kt       # Scene, lit cards, light overlay, orb, HUD
+└── LightRigDialog.kt    # Frosted settings dialog (window blur)
+```
