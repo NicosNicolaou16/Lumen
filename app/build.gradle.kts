@@ -10,6 +10,7 @@ android {
             minorApiLevel = 2
         }
     }
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "com.nicos.lumen"
@@ -36,7 +37,6 @@ android {
     buildFeatures {
         compose = true
     }
-    buildToolsVersion = "37.0.0"
 }
 
 dependencies {
