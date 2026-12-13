@@ -129,7 +129,7 @@ float lightAt(float2 p) {
 - **Minimum SDK:** **33** (required by gradient / shader blur and `RuntimeShader`)
 - **Kotlin Version:** **2.5.0**
 - **AGP Version:** **9.5.3**
-- **Gradle Version:** **9.9.4*
+- **Gradle Version:** **9.9.4**
 
 ## 📚 APIs & References
 
