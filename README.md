@@ -24,6 +24,12 @@ Built to showcase the new graphics APIs from the
 > **AGSL `RuntimeShader`s** plus the **`dropShadow` / `innerShadow`** modifiers, and that same
 > light model drives the new **progressive blur** APIs.
 
+## 🤖 Built with Claude
+
+[![Built with Claude](https://img.shields.io/badge/Built_with-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai)
+
+Built with the help of **[Claude](https://claude.ai)** by Anthropic.
+
 ## ✨ Features
 
 * **Light-Driven Focus:** The scene is blurred with the new **progressive blur**
@@ -141,12 +147,6 @@ float lightAt(float2 p) {
 - [Add shadows in Compose](https://developer.android.com/develop/ui/compose/graphics/draw/shadows)
 - [AGSL: Android Graphics Shading Language](https://developer.android.com/develop/ui/views/graphics/agsl)
 - [`androidx.compose.ui.graphics.blur` API reference](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/blur/package-summary)
-
-## 🤖 Built with Claude
-
-[![Built with Claude](https://img.shields.io/badge/Built_with-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai)
-
-Built with the help of **[Claude](https://claude.ai)** by Anthropic.
 
 ## ⭐ Stargazers
 
