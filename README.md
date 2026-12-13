@@ -24,12 +24,6 @@ Built to showcase the new graphics APIs from the
 > **AGSL `RuntimeShader`s** plus the **`dropShadow` / `innerShadow`** modifiers, and that same
 > light model drives the new **progressive blur** APIs.
 
-## 🤖 Built with Claude
-
-[![Built with Claude](https://img.shields.io/badge/Built_with-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai)
-
-Built with the help of **[Claude](https://claude.ai)** by Anthropic.
-
 ## ✨ Features
 
 * **Light-Driven Focus:** The scene is blurred with the new **progressive blur**
@@ -62,6 +56,12 @@ Built with the help of **[Claude](https://claude.ai)** by Anthropic.
   <img src="examples/Screenshot_20261213_012113.png" height="500" width="200">
   <img src="examples/example_gif1.gif" height="500" width="200">
 </p>
+
+## 🤖 Built with Claude
+
+[![Built with Claude](https://img.shields.io/badge/Built_with-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai)
+
+Built with the help of **[Claude](https://claude.ai)** by Anthropic.
 
 ## 🛠️ Tech Stack & Libraries
 
